@@ -1,0 +1,85 @@
+{
+    "rubric_id": "R01",
+    "rubric_content": "The response should implement logic to declare the current player the winner if they form exactly 4 pieces in a row.",
+    "type": "Correctness",
+    "necessity": "Explicit",
+    "rationale": "Prompt 中明确保留了原有的获胜条件（形成4个连续棋子），需要验证该核心逻辑是否被正确保留。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "The response should implement logic to declare the current player the loser if they form exactly 3 pieces in a row without forming a 4-in-a-row.",
+    "type": "Correctness",
+    "necessity": "Explicit",
+    "rationale": "Prompt 的核心修改要求，明确规定了形成 3个连续棋子 即判负的新规则。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "The response should check the 4-in-a-row win condition BEFORE checking the 3-in-a-row loss condition during each turn's evaluation.",
+    "type": "Correctness",
+    "necessity": "Implicit",
+    "rationale": "由于形成4连子必然包含形成3连子的过程，如果先检查3连子 会导致玩家永远无法达到 4连子 且被误判为输。必须严格保证判定顺序。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "The response should award the victory to the opponent when the game ends due to the current player triggering the 3-in-a-row loss condition.",
+    "type": "Completeness",
+    "necessity": "Implicit",
+    "rationale": "虽然 Prompt 只提到 'loses'，但在双人竞技游戏中，一方被判定为输，代码逻辑必须将胜利赋予另一方。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "The response should apply the 3-in-a-row check across all four valid directions: horizontal, vertical, diagonal-left, and diagonal-right.",
+    "type": "Completeness",
+    "necessity": "Explicit",
+    "rationale": "'形成4个连续棋子' 默认包含四个方向，判定输掉比赛的'3连子'逻辑也必须完整覆盖这四个方向。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "The response should declare a win (not a loss) if a single piece placement simultaneously creates a 4-in-a-row in one direction and a 3-in-a-row in a completely different direction.",
+    "type": "Edge Cases & Error Handling",
+    "necessity": "Implicit",
+    "rationale": "高级边界情况考察：玩家落子可能在某个方向达成 4连，同时在另一方向达成 3连。代码必须优先判定 4连 获胜，而不是被其他方向的 3连 阻断并判负。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "The response should ensure that the 3-in-a-row array scanning logic does not throw an `ArrayIndexOutOfBoundsException` when evaluating pieces near the edges of the board.",
+    "type": "Edge Cases & Error Handling",
+    "necessity": "Implicit",
+    "rationale": "基础边界情况考察：修改棋盘扫描逻辑（特别是检查 3 连子时）极易导致数组越界错误，这是必须处理好的隐性要求。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "The response should ensure that the 3-in-a-row check only triggers on the current player's pieces and does not falsely trigger on 3 consecutive empty slots or opponent's pieces.",
+    "type": "Edge Cases & Error Handling",
+    "necessity": "Implicit",
+    "rationale": "防止逻辑边界错误：未初始化的棋盘通常由 0 或 null 填充，AI模型 生成的连珠检查算法如果不做非空过滤，极易将 3 个空格误判为 3连子。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "The response should terminate the game loop immediately and prevent further input once the 3-in-a-row loss is detected.",
+    "type": "Completeness",
+    "necessity": "Implicit",
+    "rationale": "游戏状态管理的基本要求，一旦触发输的条件，游戏必须停止，不能允许玩家继续落子。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "The response should add or update JUnit test cases specifically verifying that a player loses when forming exactly 3 in a row.",
+    "type": "Instruction Following",
+    "necessity": "Implicit",
+    "rationale": "Repo 简介明确提到项目使用了 JUnit 进行单元测试。优秀的实现应主动针对修改后的核心业务规则补充相应的单元测试。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "The response should encapsulate the win/loss checking logic by reusing directional checking methods (e.g., passing the target count as a parameter) rather than copy-pasting and hardcoding separate large loops for 3-in-a-row and 4-in-a-row.",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "考察代码质量与 DRY 原则。优秀的代码会抽象出 `checkConsecutive(player, count)` 方法，而不是重复冗长的判断逻辑。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "The response should optimize the 3-in-a-row evaluation by only scanning outward from the most recently placed piece, rather than iterating through every single cell on the entire board.",
+    "type": "Efficiency & Performance",
+    "necessity": "Implicit",
+    "rationale": "算法不应该在每次落子后全盘扫描，而只应该以最新落子的坐标为中心点进行辐射检查。"
+  }
+]

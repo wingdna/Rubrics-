@@ -1,0 +1,106 @@
+{
+    "rubric_id": "R01",
+    "rubric_content": "The response should add a checkbox positioned directly under the two existing buttons in the Tkinter UI.",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "Prompt 明确指定了 Checkbox 的放置位置。单独拆分以保证原子性。"
+  },
+  {
+    "rubric_id": "R02",
+    "rubric_content": "The response should set the exact label text 'dry-run (log only no write)' for the newly added checkbox.",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "Prompt 明确给出了复选框必须使用的文本标签，考察对指令的精确遵循。"
+  },
+  {
+    "rubric_id": "R03",
+    "rubric_content": "The response should keep the window size and layout unchanged, introducing no new frames or geometry modifications that alter the original appearance.",
+    "type": "Completeness",
+    "necessity": "Explicit",
+    "rationale": "Prompt 强调窗口大小和布局必须保持不变，考察在添加新 UI 元素时对原有布局完整性的维护。"
+  },
+  {
+    "rubric_id": "R04",
+    "rubric_content": "The response should completely skip the final write operation that replaces the outer .zip file when the dry-run checkbox is checked.",
+    "type": "Correctness",
+    "necessity": "Explicit",
+    "rationale": "这是Dry-Run功能的核心逻辑，明确要求跳过最后的落盘写入。"
+  },
+  {
+    "rubric_id": "R05",
+    "rubric_content": "The response should execute all intermediate processing steps (e.g., reading and extracting inner zips) when dry-run is checked, rather than skipping the entire processing logic.",
+    "type": "Correctness",
+    "necessity": "Explicit",
+    "rationale": "Prompt 要求运行当前流程的每一步。能筛出那些因Dry-Run模式错误而跳过整个解压/处理流程的劣质代码。"
+  },
+  {
+    "rubric_id": "R06",
+    "rubric_content": "The response should append the exact string ' [DRY-RUN]' to the successful log lines (indicated by ✔) when the dry-run mode is active.",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "Prompt 明确要求保留常规的 ✔ 日志行，并追加特定后缀。"
+  },
+  {
+    "rubric_id": "R07",
+    "rubric_content": "The response should use snake_case for all newly declared variables or functions.",
+    "type": "Coding Style",
+    "necessity": "Explicit",
+    "rationale": "Prompt 中明确提出的代码风格与命名规范约束。"
+  },
+  {
+    "rubric_id": "R08",
+    "rubric_content": "The response should ensure that no newly added function exceeds 25 lines of code.",
+    "type": "Coding Style",
+    "necessity": "Explicit",
+    "rationale": "Prompt 中明确提出的代码结构及函数长度限制。"
+  },
+  {
+    "rubric_id": "R09",
+    "rubric_content": "The response should implement the dry-run logic by reusing the existing `FlattenerWorker` thread instead of creating a new thread or running the task on the GUI thread.",
+    "type": "Efficiency & Performance",
+    "necessity": "Explicit",
+    "rationale": "Prompt 明确要求复用 Worker 线程以避免阻塞 GUI，考察并发设计。"
+  },
+  {
+    "rubric_id": "R10",
+    "rubric_content": "The response should pass the dry-run state safely to the `FlattenerWorker` (e.g., via initialization parameters) rather than directly reading the Tkinter checkbox state from within the worker thread.",
+    "type": "Readability & Maintainability",
+    "necessity": "Implicit",
+    "rationale": "Tkinter 组件不是线程安全的。跨线程直接读取 UI 状态是高危操作，通过传参实现状态解耦是区分优质/劣质代码的重要隐性工程标准。"
+  },
+  {
+    "rubric_id": "R11",
+    "rubric_content": "The response should add a short note explaining the dry-run option specifically under the 'Run' section of the README.md file.",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "文档更新指令，原子化检查：是否修改了特定文件、特定章节并包含解释内容。"
+  },
+  {
+    "rubric_id": "R12",
+    "rubric_content": "The response should log the flattened line with the '[DRY-RUN]' tag even if the processed outer zip contains no inner zips, provided dry-run is on.",
+    "type": "Edge Cases & Error Handling",
+    "necessity": "Explicit",
+    "rationale": "Prompt 中 Edge cases 列表第一条明确指出的空文件边界情况处理规则。"
+  },
+  {
+    "rubric_id": "R13",
+    "rubric_content": "The response should catch zip reading errors and output the exact format '✖ <filename> -> <error> [DRY-RUN]' when a read failure occurs and dry-run is enabled.",
+    "type": "Edge Cases & Error Handling",
+    "necessity": "Explicit",
+    "rationale": "Prompt 要求读取失败时的错误捕获与日志格式（针对Dry-Run开启状态的边界处理）。"
+  },
+  {
+    "rubric_id": "R14",
+    "rubric_content": "The response should catch zip reading errors and output the format '✖ <filename> -> <error>' without the tag when a read failure occurs and dry-run is disabled.",
+    "type": "Edge Cases & Error Handling",
+    "necessity": "Explicit",
+    "rationale": "Prompt 规定的读取失败时的错误捕获与日志格式（针对Dry-Run关闭状态的边界处理）。与 R13 配合，验证条件分支逻辑的完整性与原子性。"
+  },
+  {
+    "rubric_id": "R15",
+    "rubric_content": "The response should return only the changed code blocks for `zipzopzoop.py` and the modified section of `README.md`, omitting unmodified files or methods entirely.",
+    "type": "Instruction Following",
+    "necessity": "Explicit",
+    "rationale": "Prompt 给出的严格输出格式限制，防止大模型幻觉或输出冗余无关代码。"
+  }
+]
